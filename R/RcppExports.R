@@ -37,3 +37,35 @@ compute_logbf_rss_rcpp <- function(n, XtY, V, Vinv, w0, S0, precomp_quants_list,
     .Call('_mr_mashr_compute_logbf_rss_rcpp', PACKAGE = 'mr.mashr', n, XtY, V, Vinv, w0, S0, precomp_quants_list, standardize, eps, nthreads)
 }
 
+rssx_create_fit_context <- function(LD, scale, XY, block_ends) {
+    .Call('_mr_mashr_rssx_create_fit_context', PACKAGE = 'mr.mashr', LD, scale, XY, block_ends)
+}
+
+rssx_fit_multiply <- function(fit_context, population, x) {
+    .Call('_mr_mashr_rssx_fit_multiply', PACKAGE = 'mr.mashr', fit_context, population, x)
+}
+
+rssx_release_fit_context <- function(fit_context) {
+    invisible(.Call('_mr_mashr_rssx_release_fit_context', PACKAGE = 'mr.mashr', fit_context))
+}
+
+rssx_update_map_coordinate_cached <- function(B, w0, v, fit_context, YY, n, S0, parallel = "none", nthreads = 1L, update_V = TRUE) {
+    .Call('_mr_mashr_rssx_update_map_coordinate_cached', PACKAGE = 'mr.mashr', B, w0, v, fit_context, YY, n, S0, parallel, nthreads, update_V)
+}
+
+rssx_chunk_epoch <- function(B, Sj, W, KL, XR, LD, scale, v, S0, w0, active, chunk_size, max_sweeps, chunk_tol, parallel = "none", nthreads = 1L, fit_context = NULL, block_ends = NULL) {
+    .Call('_mr_mashr_rssx_chunk_epoch', PACKAGE = 'mr.mashr', B, Sj, W, KL, XR, LD, scale, v, S0, w0, active, chunk_size, max_sweeps, chunk_tol, parallel, nthreads, fit_context, block_ends)
+}
+
+rssx_parallel_backend <- function() {
+    .Call('_mr_mashr_rssx_parallel_backend', PACKAGE = 'mr.mashr')
+}
+
+rssx_xx_multiply <- function(LD, scale, x, block_ends = NULL) {
+    .Call('_mr_mashr_rssx_xx_multiply', PACKAGE = 'mr.mashr', LD, scale, x, block_ends)
+}
+
+rssx_xx_quadratic <- function(LD, scale, x, block_ends = NULL) {
+    .Call('_mr_mashr_rssx_xx_quadratic', PACKAGE = 'mr.mashr', LD, scale, x, block_ends)
+}
+
