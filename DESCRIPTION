@@ -1,8 +1,8 @@
 Encoding: UTF-8
 Type: Package
 Package: mr.mashr
-Version: 0.3.44
-Date: 2025-12-21
+Version: 0.3.45
+Date: 2026-12-31
 Title: Multiple Regression with Multivariate Adaptive Shrinkage
 Description: Provides an implementation of methods for multivariate 
     multiple regression with adaptive shrinkage priors as
@@ -16,13 +16,16 @@ Authors@R: c(person("Fabio","Morgante",role="aut",
              person("Daniel","Nachun",role="ctb"),
              person("Peter","Carbonetto",role=c("cre","aut"),
                     email="peter.carbonetto@gmail.com"),
-             person("Matthew","Stephens",role="aut"))
+             person("Matthew","Stephens",role="aut"),
+             person("Hao","Wu",role=c("aut"),
+                    email="hwuwu95@gmail.com"))
 License: MIT + file LICENSE
 Depends: R (>= 3.1.0)
 SystemRequirements: GNU make
 Imports:
     methods,
     stats,
+    utils,
     Matrix,
     Rcpp (>= 1.1.0),
     RcppParallel (>= 5.1.10),
@@ -33,6 +36,7 @@ Imports:
     flashier (>= 1.0.7),
     parallel
 Suggests:
+    BRIER,
     testthat,
     varbvs,
     knitr,
