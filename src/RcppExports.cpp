@@ -181,6 +181,129 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// rssx_create_fit_context
+SEXP rssx_create_fit_context(Rcpp::List LD, Rcpp::NumericMatrix scale, Rcpp::NumericMatrix XY, SEXP block_ends);
+RcppExport SEXP _mr_mashr_rssx_create_fit_context(SEXP LDSEXP, SEXP scaleSEXP, SEXP XYSEXP, SEXP block_endsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type LD(LDSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type XY(XYSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type block_ends(block_endsSEXP);
+    rcpp_result_gen = Rcpp::wrap(rssx_create_fit_context(LD, scale, XY, block_ends));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rssx_fit_multiply
+Rcpp::NumericVector rssx_fit_multiply(SEXP fit_context, int population, SEXP x);
+RcppExport SEXP _mr_mashr_rssx_fit_multiply(SEXP fit_contextSEXP, SEXP populationSEXP, SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type fit_context(fit_contextSEXP);
+    Rcpp::traits::input_parameter< int >::type population(populationSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(rssx_fit_multiply(fit_context, population, x));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rssx_release_fit_context
+void rssx_release_fit_context(SEXP fit_context);
+RcppExport SEXP _mr_mashr_rssx_release_fit_context(SEXP fit_contextSEXP) {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type fit_context(fit_contextSEXP);
+    rssx_release_fit_context(fit_context);
+    return R_NilValue;
+END_RCPP
+}
+// rssx_update_map_coordinate_cached
+Rcpp::List rssx_update_map_coordinate_cached(Rcpp::NumericMatrix B, SEXP w0, SEXP v, SEXP fit_context, SEXP YY, SEXP n, Rcpp::List S0, std::string parallel, int nthreads, bool update_V);
+RcppExport SEXP _mr_mashr_rssx_update_map_coordinate_cached(SEXP BSEXP, SEXP w0SEXP, SEXP vSEXP, SEXP fit_contextSEXP, SEXP YYSEXP, SEXP nSEXP, SEXP S0SEXP, SEXP parallelSEXP, SEXP nthreadsSEXP, SEXP update_VSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type B(BSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type w0(w0SEXP);
+    Rcpp::traits::input_parameter< SEXP >::type v(vSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type fit_context(fit_contextSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type YY(YYSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type n(nSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type S0(S0SEXP);
+    Rcpp::traits::input_parameter< std::string >::type parallel(parallelSEXP);
+    Rcpp::traits::input_parameter< int >::type nthreads(nthreadsSEXP);
+    Rcpp::traits::input_parameter< bool >::type update_V(update_VSEXP);
+    rcpp_result_gen = Rcpp::wrap(rssx_update_map_coordinate_cached(B, w0, v, fit_context, YY, n, S0, parallel, nthreads, update_V));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rssx_chunk_epoch
+Rcpp::List rssx_chunk_epoch(Rcpp::NumericMatrix B, Rcpp::List Sj, Rcpp::NumericMatrix W, SEXP KL, Rcpp::NumericMatrix XR, Rcpp::List LD, Rcpp::NumericMatrix scale, SEXP v, Rcpp::List S0, SEXP w0, SEXP active, int chunk_size, int max_sweeps, double chunk_tol, std::string parallel, int nthreads, SEXP fit_context, SEXP block_ends);
+RcppExport SEXP _mr_mashr_rssx_chunk_epoch(SEXP BSEXP, SEXP SjSEXP, SEXP WSEXP, SEXP KLSEXP, SEXP XRSEXP, SEXP LDSEXP, SEXP scaleSEXP, SEXP vSEXP, SEXP S0SEXP, SEXP w0SEXP, SEXP activeSEXP, SEXP chunk_sizeSEXP, SEXP max_sweepsSEXP, SEXP chunk_tolSEXP, SEXP parallelSEXP, SEXP nthreadsSEXP, SEXP fit_contextSEXP, SEXP block_endsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type B(BSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type Sj(SjSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type W(WSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type KL(KLSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type XR(XRSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type LD(LDSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type v(vSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type S0(S0SEXP);
+    Rcpp::traits::input_parameter< SEXP >::type w0(w0SEXP);
+    Rcpp::traits::input_parameter< SEXP >::type active(activeSEXP);
+    Rcpp::traits::input_parameter< int >::type chunk_size(chunk_sizeSEXP);
+    Rcpp::traits::input_parameter< int >::type max_sweeps(max_sweepsSEXP);
+    Rcpp::traits::input_parameter< double >::type chunk_tol(chunk_tolSEXP);
+    Rcpp::traits::input_parameter< std::string >::type parallel(parallelSEXP);
+    Rcpp::traits::input_parameter< int >::type nthreads(nthreadsSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type fit_context(fit_contextSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type block_ends(block_endsSEXP);
+    rcpp_result_gen = Rcpp::wrap(rssx_chunk_epoch(B, Sj, W, KL, XR, LD, scale, v, S0, w0, active, chunk_size, max_sweeps, chunk_tol, parallel, nthreads, fit_context, block_ends));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rssx_parallel_backend
+std::string rssx_parallel_backend();
+RcppExport SEXP _mr_mashr_rssx_parallel_backend() {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    rcpp_result_gen = Rcpp::wrap(rssx_parallel_backend());
+    return rcpp_result_gen;
+END_RCPP
+}
+// rssx_xx_multiply
+Rcpp::NumericVector rssx_xx_multiply(SEXP LD, SEXP scale, SEXP x, SEXP block_ends);
+RcppExport SEXP _mr_mashr_rssx_xx_multiply(SEXP LDSEXP, SEXP scaleSEXP, SEXP xSEXP, SEXP block_endsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type LD(LDSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type block_ends(block_endsSEXP);
+    rcpp_result_gen = Rcpp::wrap(rssx_xx_multiply(LD, scale, x, block_ends));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rssx_xx_quadratic
+double rssx_xx_quadratic(SEXP LD, SEXP scale, SEXP x, SEXP block_ends);
+RcppExport SEXP _mr_mashr_rssx_xx_quadratic(SEXP LDSEXP, SEXP scaleSEXP, SEXP xSEXP, SEXP block_endsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type LD(LDSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type scale(scaleSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
+    Rcpp::traits::input_parameter< SEXP >::type block_ends(block_endsSEXP);
+    rcpp_result_gen = Rcpp::wrap(rssx_xx_quadratic(LD, scale, x, block_ends));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_mr_mashr_inner_loop_general_rcpp", (DL_FUNC) &_mr_mashr_inner_loop_general_rcpp, 14},
@@ -192,6 +315,14 @@ static const R_CallMethodDef CallEntries[] = {
     {"_mr_mashr_rescale_post_mean_covar_rcpp", (DL_FUNC) &_mr_mashr_rescale_post_mean_covar_rcpp, 3},
     {"_mr_mashr_compute_logbf_rcpp", (DL_FUNC) &_mr_mashr_compute_logbf_rcpp, 10},
     {"_mr_mashr_compute_logbf_rss_rcpp", (DL_FUNC) &_mr_mashr_compute_logbf_rss_rcpp, 10},
+    {"_mr_mashr_rssx_create_fit_context", (DL_FUNC) &_mr_mashr_rssx_create_fit_context, 4},
+    {"_mr_mashr_rssx_fit_multiply", (DL_FUNC) &_mr_mashr_rssx_fit_multiply, 3},
+    {"_mr_mashr_rssx_release_fit_context", (DL_FUNC) &_mr_mashr_rssx_release_fit_context, 1},
+    {"_mr_mashr_rssx_update_map_coordinate_cached", (DL_FUNC) &_mr_mashr_rssx_update_map_coordinate_cached, 10},
+    {"_mr_mashr_rssx_chunk_epoch", (DL_FUNC) &_mr_mashr_rssx_chunk_epoch, 18},
+    {"_mr_mashr_rssx_parallel_backend", (DL_FUNC) &_mr_mashr_rssx_parallel_backend, 0},
+    {"_mr_mashr_rssx_xx_multiply", (DL_FUNC) &_mr_mashr_rssx_xx_multiply, 4},
+    {"_mr_mashr_rssx_xx_quadratic", (DL_FUNC) &_mr_mashr_rssx_xx_quadratic, 4},
     {NULL, NULL, 0}
 };
 
