@@ -2,6 +2,13 @@
 
 [![Continuous Integration](https://github.com/stephenslab/mr.mashr/actions/workflows/ci.yml/badge.svg)](https://github.com/stephenslab/mr.mashr/actions/workflows/ci.yml)
 
+## To install the testing version
+
+```R
+remotes::install_github("morgantelab/mr.mashr@rss_x_test")
+library(mr.mashr)
+```
+
 R package implementing methods for multivariate multiple regression
 with adaptive shrinkage priors (mr.mash).
 
